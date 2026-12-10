@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-Project Camp Backend is a RESTful API service designed to support collaborative project management. It enables teams to create and manage projects, organize tasks and subtasks, manage team members, and maintain project-related notes.
+Project-Management is a RESTful API service designed to support collaborative project management. It enables teams to create and manage projects, organize tasks and subtasks, manage team members, and maintain project-related notes.
 
 The application implements secure authentication using JSON Web Tokens (JWT) and Role-Based Access Control (RBAC) to ensure secure access to resources based on user permissions.
 
