@@ -156,54 +156,6 @@ All endpoints are prefixed with:
 - MongoDB
 - Git
 
-### Step 1: Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd Project-Camp-Backend
-```
-
-### Step 3: Install Dependencies
-
-```bash
-npm install
-```
-
-### Step 4: Configure Environment Variables
-
-Create a `.env` file in the root directory and configure the required environment variables.
-
-```env
-PORT=8000
-MONGODB_URI=your_mongodb_connection_string
-CORS_ORIGIN=*
-ACCESS_TOKEN_SECRET=your_access_token_secret
-ACCESS_TOKEN_EXPIRY=1d
-REFRESH_TOKEN_SECRET=your_refresh_token_secret
-REFRESH_TOKEN_EXPIRY=10d
-```
-
-Configure any additional variables required for email services and other application functionality.
-
-Do not commit your `.env` file or expose sensitive credentials.
-
-### Step 5: Run the Application
-
-```bash
-npm run dev
-```
-
-The server will run at:
-
-`http://localhost:8000`
-
-The port and development command should match your actual project configuration.
-
 ## 7. Security Implementation
 
 - JWT-based authentication.
@@ -231,6 +183,3 @@ B.Tech, Electronics and Computer Science Engineering
 
 GitHub: [Awikumari](https://github.com/Awikumari)
 
-## 10. License
-
-This project is intended for educational and development purposes. Licensing terms can be added as required.
