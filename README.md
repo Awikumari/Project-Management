@@ -1,180 +1,236 @@
-# Product Requirements Document (PRD)
+# Project Camp Backend
 
-## Project Camp Backend
+## 1. Project Overview
 
-### 1. Product Overview
+Project Camp Backend is a RESTful API service designed to support collaborative project management. It enables teams to create and manage projects, organize tasks and subtasks, manage team members, and maintain project-related notes.
 
-**Product Name:** Project Camp Backend  
-**Version:** 1.0.0  
-**Product Type:** Backend API for Project Management System
+The application implements secure authentication using JSON Web Tokens (JWT) and Role-Based Access Control (RBAC) to ensure secure access to resources based on user permissions.
 
-Project Camp Backend is a RESTful API service designed to support collaborative project management. The system enables teams to organize projects, manage tasks with subtasks, maintain project notes, and handle user authentication with role-based access control.
+## 2. Key Features
 
-### 2. Target Users
+### User Authentication and Authorization
+- User registration and login.
+- JWT-based authentication.
+- Access and refresh token management.
+- Email verification.
+- Forgot and reset password functionality.
+- Change password functionality.
+- Secure logout.
+- Role-based access control.
 
-- **Project Administrators:** Create and manage projects, assign roles, oversee all project activities
-- **Project Admins:** Manage tasks and project content within assigned projects
-- **Team Members:** View projects, update task completion status, access project information
+### Project Management
+- Create, view, update, and delete projects.
+- Retrieve project details.
+- View projects accessible to the logged-in user.
+- Manage project members.
 
-### 3. Core Features
+### Team Member Management
+- Add members to projects through email.
+- View project team members.
+- Update member roles.
+- Remove members from projects.
 
-#### 3.1 User Authentication & Authorization
+### Task Management
+- Create, view, update, and delete tasks.
+- Assign tasks to specific team members.
+- Track task progress.
+- Upload multiple file attachments.
+- Manage task status using three states:
+  - `todo`
+  - `in_progress`
+  - `done`
 
-- **User Registration:** Account creation with email verification
-- **User Login:** Secure authentication with JWT tokens
-- **Password Management:** Change password, forgot/reset password functionality
-- **Email Verification:** Account verification via email tokens
-- **Token Management:** Access token refresh mechanism
-- **Role-Based Access Control:** Three-tier permission system (Admin, Project Admin, Member)
+### Subtask Management
+- Create subtasks under existing tasks.
+- Update subtask details.
+- Track subtask completion.
+- Delete subtasks based on user permissions.
 
-#### 3.2 Project Management
+### Project Notes
+- Create and manage project notes.
+- View all project notes.
+- Retrieve individual notes.
+- Update and delete notes.
 
-- **Project Creation:** Create new projects with name and description
-- **Project Listing:** View all projects user has access to with member count
-- **Project Details:** Access individual project information
-- **Project Updates:** Modify project information (Admin only)
-- **Project Deletion:** Remove projects (Admin only)
+### System Health
+- Health check endpoint for monitoring API availability.
 
-#### 3.3 Team Member Management
+## 3. Technology Stack
 
-- **Member Addition:** Invite users to projects via email
-- **Member Listing:** View all project team members
-- **Role Management:** Update member roles within projects (Admin only)
-- **Member Removal:** Remove team members from projects (Admin only)
+- **Runtime Environment:** Node.js
+- **Backend Framework:** Express.js
+- **Database:** MongoDB
+- **ODM:** Mongoose
+- **Authentication:** JSON Web Token (JWT)
+- **Password Encryption:** bcrypt
+- **File Uploads:** Multer
+- **Email Services:** Nodemailer
+- **Middleware:** Cookie Parser, CORS
 
-#### 3.4 Task Management
+## 4. User Roles and Permissions
 
-- **Task Creation:** Create tasks with title, description, and assignee
-- **Task Listing:** View all tasks within a project
-- **Task Details:** Access individual task information
-- **Task Updates:** Modify task information and status
-- **Task Deletion:** Remove tasks from projects
-- **File Attachments:** Support for multiple file attachments on tasks
-- **Task Assignment:** Assign tasks to specific team members
-- **Status Tracking:** Three-state status system (Todo, In Progress, Done)
+The application implements three levels of user permissions.
 
-#### 3.5 Subtask Management
+| Feature | Admin | Project Admin | Member |
+|---|---|---|---|
+| Create Project | Yes | No | No |
+| Update/Delete Project | Yes | No | No |
+| Manage Project Members | Yes | No | No |
+| Create/Update/Delete Tasks | Yes | Yes | No |
+| View Tasks | Yes | Yes | Yes |
+| Update Subtask Status | Yes | Yes | Yes |
+| Create/Delete Subtasks | Yes | Yes | No |
+| Create/Update/Delete Notes | Yes | No | No |
+| View Project Notes | Yes | Yes | Yes |
 
-- **Subtask Creation:** Add subtasks to existing tasks
-- **Subtask Updates:** Modify subtask details and completion status
-- **Subtask Deletion:** Remove subtasks (Admin/Project Admin only)
-- **Member Completion:** Allow members to mark subtasks as complete
+## 5. API Endpoints
 
-#### 3.6 Project Notes
+All endpoints are prefixed with:
 
-- **Note Creation:** Add notes to projects (Admin only)
-- **Note Listing:** View all project notes
-- **Note Details:** Access individual note content
-- **Note Updates:** Modify existing notes (Admin only)
-- **Note Deletion:** Remove notes (Admin only)
+`/api/v1`
 
-#### 3.7 System Health
+### Authentication Routes
 
-- **Health Check:** API endpoint for system status monitoring
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate a user |
+| POST | `/auth/logout` | Logout the current user |
+| GET | `/auth/current-user` | Retrieve current user details |
+| POST | `/auth/change-password` | Change password |
+| POST | `/auth/refresh-token` | Refresh access token |
+| GET | `/auth/verify-email/:verificationToken` | Verify email address |
+| POST | `/auth/forgot-password` | Request password reset |
+| POST | `/auth/reset-password/:resetToken` | Reset password |
+| POST | `/auth/resend-email-verification` | Resend verification email |
 
-### 4. Technical Specifications
+### Project Routes
 
-#### 4.1 API Endpoints Structure
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/projects/` | Retrieve user projects |
+| POST | `/projects/` | Create a project |
+| GET | `/projects/:projectId` | Retrieve project details |
+| PUT | `/projects/:projectId` | Update a project |
+| DELETE | `/projects/:projectId` | Delete a project |
+| GET | `/projects/:projectId/members` | Retrieve project members |
+| POST | `/projects/:projectId/members` | Add a project member |
+| PUT | `/projects/:projectId/members/:userId` | Update member role |
+| DELETE | `/projects/:projectId/members/:userId` | Remove a project member |
 
-**Authentication Routes** (`/api/v1/auth/`)
+### Task and Subtask Routes
 
-- `POST /register` - User registration
-- `POST /login` - User authentication
-- `POST /logout` - User logout (secured)
-- `GET /current-user` - Get current user info (secured)
-- `POST /change-password` - Change user password (secured)
-- `POST /refresh-token` - Refresh access token
-- `GET /verify-email/:verificationToken` - Email verification
-- `POST /forgot-password` - Request password reset
-- `POST /reset-password/:resetToken` - Reset forgotten password
-- `POST /resend-email-verification` - Resend verification email (secured)
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/tasks/:projectId` | Retrieve project tasks |
+| POST | `/tasks/:projectId` | Create a task |
+| GET | `/tasks/:projectId/t/:taskId` | Retrieve task details |
+| PUT | `/tasks/:projectId/t/:taskId` | Update a task |
+| DELETE | `/tasks/:projectId/t/:taskId` | Delete a task |
+| POST | `/tasks/:projectId/t/:taskId/subtasks` | Create a subtask |
+| PUT | `/tasks/:projectId/st/:subTaskId` | Update a subtask |
+| DELETE | `/tasks/:projectId/st/:subTaskId` | Delete a subtask |
 
-**Project Routes** (`/api/v1/projects/`)
+### Project Notes Routes
 
-- `GET /` - List user projects (secured)
-- `POST /` - Create project (secured)
-- `GET /:projectId` - Get project details (secured, role-based)
-- `PUT /:projectId` - Update project (secured, Admin only)
-- `DELETE /:projectId` - Delete project (secured, Admin only)
-- `GET /:projectId/members` - List project members (secured)
-- `POST /:projectId/members` - Add project member (secured, Admin only)
-- `PUT /:projectId/members/:userId` - Update member role (secured, Admin only)
-- `DELETE /:projectId/members/:userId` - Remove member (secured, Admin only)
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/notes/:projectId` | Retrieve project notes |
+| POST | `/notes/:projectId` | Create a note |
+| GET | `/notes/:projectId/n/:noteId` | Retrieve note details |
+| PUT | `/notes/:projectId/n/:noteId` | Update a note |
+| DELETE | `/notes/:projectId/n/:noteId` | Delete a note |
 
-**Task Routes** (`/api/v1/tasks/`)
+### Health Check Route
 
-- `GET /:projectId` - List project tasks (secured, role-based)
-- `POST /:projectId` - Create task (secured, Admin/Project Admin)
-- `GET /:projectId/t/:taskId` - Get task details (secured, role-based)
-- `PUT /:projectId/t/:taskId` - Update task (secured, Admin/Project Admin)
-- `DELETE /:projectId/t/:taskId` - Delete task (secured, Admin/Project Admin)
-- `POST /:projectId/t/:taskId/subtasks` - Create subtask (secured, Admin/Project Admin)
-- `PUT /:projectId/st/:subTaskId` - Update subtask (secured, role-based)
-- `DELETE /:projectId/st/:subTaskId` - Delete subtask (secured, Admin/Project Admin)
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/healthcheck/` | Check API health status |
 
-**Note Routes** (`/api/v1/notes/`)
+## 6. Installation and Setup
 
-- `GET /:projectId` - List project notes (secured, role-based)
-- `POST /:projectId` - Create note (secured, Admin only)
-- `GET /:projectId/n/:noteId` - Get note details (secured, role-based)
-- `PUT /:projectId/n/:noteId` - Update note (secured, Admin only)
-- `DELETE /:projectId/n/:noteId` - Delete note (secured, Admin only)
+### Prerequisites
 
-**Health Check** (`/api/v1/healthcheck/`)
+- Node.js
+- npm
+- MongoDB
+- Git
 
-- `GET /` - System health status
+### Step 1: Clone the Repository
 
-#### 4.2 Permission Matrix
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-| Feature                    | Admin | Project Admin | Member |
-| -------------------------- | ----- | ------------- | ------ |
-| Create Project             | ✓     | ✗             | ✗      |
-| Update/Delete Project      | ✓     | ✗             | ✗      |
-| Manage Project Members     | ✓     | ✗             | ✗      |
-| Create/Update/Delete Tasks | ✓     | ✓             | ✗      |
-| View Tasks                 | ✓     | ✓             | ✓      |
-| Update Subtask Status      | ✓     | ✓             | ✓      |
-| Create/Delete Subtasks     | ✓     | ✓             | ✗      |
-| Create/Update/Delete Notes | ✓     | ✗             | ✗      |
-| View Notes                 | ✓     | ✓             | ✓      |
+### Step 2: Navigate to the Project Directory
 
-#### 4.3 Data Models
+```bash
+cd Project-Camp-Backend
+```
 
-**User Roles:**
+### Step 3: Install Dependencies
 
-- `admin` - Full system access
-- `project_admin` - Project-level administrative access
-- `member` - Basic project member access
+```bash
+npm install
+```
 
-**Task Status:**
+### Step 4: Configure Environment Variables
 
-- `todo` - Task not started
-- `in_progress` - Task currently being worked on
-- `done` - Task completed
+Create a `.env` file in the root directory and configure the required environment variables.
 
-### 5. Security Features
+```env
+PORT=8000
+MONGODB_URI=your_mongodb_connection_string
+CORS_ORIGIN=*
+ACCESS_TOKEN_SECRET=your_access_token_secret
+ACCESS_TOKEN_EXPIRY=1d
+REFRESH_TOKEN_SECRET=your_refresh_token_secret
+REFRESH_TOKEN_EXPIRY=10d
+```
 
-- JWT-based authentication with refresh tokens
-- Role-based authorization middleware
-- Input validation on all endpoints
-- Email verification for account security
-- Secure password reset functionality
-- File upload security with Multer middleware
-- CORS configuration for cross-origin requests
+Configure any additional variables required for email services and other application functionality.
 
-### 6. File Management
+Do not commit your `.env` file or expose sensitive credentials.
 
-- Support for multiple file attachments on tasks
-- Files stored in public/images directory
-- File metadata tracking (URL, MIME type, size)
-- Secure file upload handling
+### Step 5: Run the Application
 
-### 7. Success Criteria
+```bash
+npm run dev
+```
 
-- Secure user authentication and authorization system
-- Complete project lifecycle management
-- Hierarchical task and subtask organization
-- Role-based access control implementation
-- File attachment capability for enhanced collaboration
-- Email notification system for user verification and password reset
-- Comprehensive API documentation through endpoint structure
+The server will run at:
+
+`http://localhost:8000`
+
+The port and development command should match your actual project configuration.
+
+## 7. Security Implementation
+
+- JWT-based authentication.
+- Role-based authorization middleware.
+- Password hashing using bcrypt.
+- Input validation.
+- Email verification.
+- Secure password reset functionality.
+- File upload handling using Multer.
+- CORS configuration.
+
+## 8. Future Enhancements
+
+- Real-time task updates and notifications.
+- Task deadlines and priority management.
+- Advanced project analytics.
+- Enhanced team collaboration.
+- API documentation using Swagger/OpenAPI.
+
+## 9. Author
+
+**Awi Kumari**
+
+B.Tech, Electronics and Computer Science Engineering
+
+GitHub: [Awikumari](https://github.com/Awikumari)
+
+## 10. License
+
+This project is intended for educational and development purposes. Licensing terms can be added as required.
